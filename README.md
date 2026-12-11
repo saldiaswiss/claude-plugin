@@ -1,0 +1,84 @@
+# saldia for Claude
+
+Manage your [saldia](https://www.saldia.ch) hosting from Claude: put a project online, connect a
+domain, check DNS and SSL, look at backups, access data and server status. The plugin connects
+Claude to the saldiaCP MCP server at `https://cp.saldia.ch/mcp`. There is nothing to install on
+your machine.
+
+It works in Claude Code, the Claude desktop app and claude.ai.
+
+## Install
+
+**Claude Code**
+
+```
+/plugin marketplace add saldiaswiss/claude-plugin
+/plugin install saldia@saldia
+```
+
+Then run `/mcp`, pick `saldia` and choose **Authenticate**. Your browser opens the saldiaCP login.
+
+**claude.ai and the desktop app**
+
+Settings › Connectors › **Add custom connector**, URL `https://cp.saldia.ch/mcp`, then
+**Connect**. No client ID or secret is needed. On Team and Enterprise plans an owner adds the
+connector once and every member connects with their own login.
+
+## Sign-in
+
+The first time, Claude opens the saldiaCP login in your browser. Sign in with your usual account
+(including two-factor authentication) and allow the connection. You can disconnect at any time in
+the app or in the panel under **Konto › Verbundene Apps**.
+
+Clients without browser sign-in can use a personal API token instead: create one in the panel
+under **Konto › API-Tokens (MCP)** and send it as `Authorization: Bearer <token>`.
+
+```
+claude mcp add --transport http saldia https://cp.saldia.ch/mcp --header "Authorization: Bearer <token>"
+```
+
+## What you can ask
+
+- "Deploy this project to saldia."
+- "Put the `dist` folder online on a preview link."
+- "Connect example.ch to my website."
+- "Check my hosting: SSL, backups, PHP versions."
+- "My site shows an error since this morning, what is wrong?"
+- "Roll back the last deployment."
+
+You do not need to know tool names: describe what you want and Claude picks the tools and the
+matching skill.
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| `deploy-to-saldia` | Puts a project online: a few files, a built folder, a PHP app, a public GitHub repository or a WordPress theme or plugin. Creates the website and a preview link when needed, deploys, verifies and rolls back if the site breaks. |
+| `connect-domain` | Connects a domain to a website: assigns it, tells you the DNS record to set without touching your mail records, and checks DNS and SSL until the domain is live. |
+| `audit-hosting` | Read-only health check of one or all hostings: SSL and DNS, HTTPS redirect, PHP versions, backups, disk usage, plain FTP accounts, server load. |
+| `troubleshoot-website` | Finds out why a site is down or broken and fixes what can be fixed, step by step, reporting what was checked. |
+
+## Security
+
+- Claude acts with your own account: it sees exactly the hostings and domains you see in the
+  panel, nothing more.
+- Changes are only possible if you tick **may also change** when you connect. Claude asks before
+  every change.
+- Passwords and private keys are never returned.
+- Every call is logged in your account's activity log.
+- Deployments keep the previous content, so a deployment can be rolled back.
+
+## What is not available yet
+
+DNS record changes, databases, PHP version changes, environment variables and WordPress updates
+through Claude are in preparation; use the panel at [cp.saldia.ch](https://cp.saldia.ch) for now.
+Long-running Node.js servers (Next.js with server rendering, Express) need the app hosting that is
+in preparation; static exports work on webhosting today.
+
+## Support
+
+support@saldia.ch · [www.saldia.ch/mcp](https://www.saldia.ch/mcp/)
+
+## License
+
+MIT

@@ -1,0 +1,14 @@
+{
+  "name": "saldia",
+  "description": "Deploy, manage and check your saldia hosting from Claude: websites, domains and DNS, databases, mail, SSH/FTP access, backups and Cloud Servers. Includes skills to put a project online, connect a domain, audit a hosting and troubleshoot a site. Connects to the saldiaCP remote MCP server with browser sign-in (OAuth) — nothing to install locally.",
+  "version": "0.1.0",
+  "author": {
+    "name": "saldia",
+    "url": "https://www.saldia.ch"
+  },
+  "homepage": "https://www.saldia.ch/mcp/",
+  "repository": "https://github.com/saldiaswiss/claude-plugin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.saldia.ch/rechtliches/datenschutz/",
+  "keywords": ["hosting", "deployment", "domains", "dns", "wordpress", "switzerland"]
+}

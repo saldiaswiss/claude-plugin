@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "saldia": {
+      "type": "http",
+      "url": "https://cp.saldia.ch/mcp"
+    }
+  }
+}
