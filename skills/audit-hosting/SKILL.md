@@ -63,9 +63,11 @@ highest priority first:
 - the fix, and who can do it:
   - **via Claude now** (with the "May also make changes" permission): `create_backup` for a site
     without a recent backup, `assign_domain` for a domain that is not on its website,
-    `rollback_deployment` after a broken deploy;
-  - **in the panel** (https://cp.saldia.ch): backup schedules, PHP version, HTTPS redirect,
-    replacing FTP accounts with SFTP, DNS records;
+    `rollback_deployment` after a broken deploy, `set_php_version` for a PHP version at its end
+    of life (after a backup, then verify the site), DNS records of zones hosted at saldia with
+    `create_dns_record` / `update_dns_record`;
+  - **in the panel** (https://cp.saldia.ch): backup schedules, HTTPS redirect, replacing FTP
+    accounts with SFTP;
   - **at the DNS provider**: records that do not point to `cdn.saldia.ch` (see `connect-domain`).
 
 End with what was not checked (unreachable servers, domains with DNS elsewhere that could not be

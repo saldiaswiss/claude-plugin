@@ -28,8 +28,11 @@ from the sign-in.
    ```
 
 4. DNS hosted at saldia (the zone shows up in `list_dns_records`): read its records. saldia
-   manages that zone; record changes through Claude are not available yet, so changes beyond the
-   website record are made in the panel under DNS.
+   manages that zone; `assign_domain` sets the website record. Other records (mail, verification
+   TXT) can be changed with `create_dns_record`, `update_dns_record` and `delete_dns_record`, one
+   confirmed change at a time, using the `id` from `list_dns_records`. Records with
+   `"editable": false` are saldia's (redirects, panel addresses, the website records of a domain
+   bought through saldia): leave them.
 
 ## 2. Assign the domain
 

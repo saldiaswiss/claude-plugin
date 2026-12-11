@@ -95,8 +95,11 @@ at once and returns the deployment with status `deployed` (or `failed` and the `
    packs exactly the committed files — say that uncommitted changes are left out. To deploy a
    subfolder from such an archive, pass `subdir` instead of packing it separately.
 3. `.env` files are never packed. List the ones you left out. A PHP app's production `.env` stays
-   on the server with `keep: [".env"]`; if there is none yet, tell the user to create it over SFTP
-   or the panel's file manager (`list_access_users` shows the connection data).
+   on the server with `keep: [".env"]`. If the app needs a database, `create_database` creates it
+   and writes its credentials (`DB_*`) into the website's `.env` (default `private/.env`, where a
+   Laravel app deployed with target `private` reads it); the password is never shown. Other keys
+   (`APP_KEY`, mail settings) the user adds over SFTP or the panel's file manager
+   (`list_access_users` shows the connection data).
 4. `request_upload` with `hosting` and `website_id`. It returns `upload_url` (one use, valid
    30 minutes, a secret: never show it in public places), `upload_id` and `max_bytes` (100 MB).
    Upload:
@@ -167,5 +170,11 @@ the customer's own domain, continue with the `connect-domain` skill.
   newest one; to go back further, roll back one after the other (snapshots of the last 3
   deployments per website are kept).
 - `enable_preview_link` adds a preview link to an existing website.
-- Not available through Claude yet: databases, environment variables, PHP version changes. Point
-  the user to the panel at https://cp.saldia.ch for those.
+- `create_database` before the first deploy of an app that needs one (see step 3). If the
+  `.env` already names a database it stops; `replace_existing: true` points the site at the new,
+  empty database, so only with the user's yes.
+- `set_php_version` when the app needs another PHP version than the website has (`get_website`
+  shows it). It applies at once: verify the site afterwards; it returns the previous version for
+  switching back.
+- Not available through Claude yet: other environment variables. Point the user to the panel at
+  https://cp.saldia.ch for those.

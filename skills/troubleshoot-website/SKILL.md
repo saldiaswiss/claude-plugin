@@ -69,8 +69,11 @@ Only with the user's yes, one change at a time, verify after each:
 - `assign_domain` for a domain that reaches saldia but is not on the website.
 - Redeploy with the right `path`/`subdir` (see `deploy-to-saldia`).
 - DNS changes at the customer's provider: give the exact record; you cannot make them.
-- PHP version, HTTPS redirect, backups restore, service restarts: in the panel
-  (https://cp.saldia.ch) — not available through Claude yet.
+- `set_php_version` when the error points to the PHP version (e.g. a syntax error from newer
+  code, or a version the app does not support); switch back if the site is not better.
+- A DNS record in a zone hosted at saldia: `update_dns_record` (see `connect-domain`).
+- HTTPS redirect, backups restore, service restarts: in the panel (https://cp.saldia.ch) — not
+  available through Claude yet.
 
 ## 6. Report
 
