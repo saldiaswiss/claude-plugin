@@ -9,7 +9,7 @@ Get a domain serving a saldia website over HTTPS. The rule that matters most: re
 already work — `MX`, SPF, DKIM, DMARC and verification `TXT` records — must survive. The website
 only needs one record for the web name.
 
-All tools are on the `saldia` MCP server. `assign_domain` needs the permission "may also change"
+All tools are on the `saldia` MCP server. `assign_domain` needs the permission "May also make changes"
 from the sign-in.
 
 ## 1. Gather the facts (read only)

@@ -1,10 +1,11 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "saldia",
-  "description": "The saldia plugin for Claude, straight from its repository.",
   "owner": {
     "name": "saldia",
     "email": "support@saldia.ch"
+  },
+  "metadata": {
+    "description": "The saldia plugin for Claude, straight from its repository."
   },
   "plugins": [
     {

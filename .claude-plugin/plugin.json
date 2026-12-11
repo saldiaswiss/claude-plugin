@@ -9,6 +9,12 @@
   "homepage": "https://www.saldia.ch/mcp/",
   "repository": "https://github.com/saldiaswiss/claude-plugin",
   "license": "MIT",
-  "privacyPolicyUrl": "https://www.saldia.ch/rechtliches/datenschutz/",
-  "keywords": ["hosting", "deployment", "domains", "dns", "wordpress", "switzerland"]
+  "keywords": [
+    "hosting",
+    "deployment",
+    "domains",
+    "dns",
+    "wordpress",
+    "switzerland"
+  ]
 }

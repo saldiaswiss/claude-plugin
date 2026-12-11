@@ -61,7 +61,7 @@ highest priority first:
 - what (website or domain, the value found),
 - why it matters, in one sentence,
 - the fix, and who can do it:
-  - **via Claude now** (with the "may also change" permission): `create_backup` for a site
+  - **via Claude now** (with the "May also make changes" permission): `create_backup` for a site
     without a recent backup, `assign_domain` for a domain that is not on its website,
     `rollback_deployment` after a broken deploy;
   - **in the panel** (https://cp.saldia.ch): backup schedules, PHP version, HTTPS redirect,

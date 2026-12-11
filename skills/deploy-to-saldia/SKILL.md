@@ -6,8 +6,8 @@ description: "Deploys a project to a website on saldia hosting and keeps it depl
 # Deploy to saldia
 
 Ship a project that already exists — on disk or in a GitHub repository — to a website on saldia
-hosting. All tools are on the `saldia` MCP server. Write tools need the permission "may also
-change" from the sign-in; if a write tool is missing or refused, tell the user to reconnect the
+hosting. All tools are on the `saldia` MCP server. Write tools need the permission "May also make
+changes" from the sign-in; if a write tool is missing or refused, tell the user to reconnect the
 saldia connector and tick it.
 
 ## Ground rules
@@ -24,7 +24,7 @@ saldia connector and tick it.
 
 ## 1. Find the target
 
-1. `.saldia/site.json` in the project: reuse `hosting`, `website_id`, `path` and `mode` — without
+1. `.saldia/site.json` in the project: reuse `hosting`, `website_id`, `target` and `mode` — without
    asking only if you or the user wrote it in an earlier deploy. If the file is tracked in Git
    (`git ls-files .saldia/site.json`) or the project was cloned or downloaded, name the target
    and confirm it first.
@@ -32,18 +32,18 @@ saldia connector and tick it.
    Domain portals (`DP-…`) have no websites. With more than one hosting, ask which one.
 3. `list_websites` with the hosting. Take the website whose domain the user named. If none fits,
    offer to create one.
-4. **New website:** `create_website` with `hosting`, a short `name` (lowercase letters, digits and
-   dashes, e.g. the project name) and `php_version` (default `8.3`; ask only for PHP apps with
-   other requirements). `preview_link` defaults to true and returns `preview_url`
+4. **New website:** `create_website` with `hosting`, a short `name` (3–30 lowercase letters, digits
+   and dashes, starting with a letter, e.g. the project name) and `php_version` only for PHP apps
+   with specific requirements (default: the newest PHP on the server). `preview_link` defaults to true and returns `preview_url`
    (`https://<name>.previewlink.ch`), reachable at once without DNS. `get_hosting` shows the
    website limit; if it is reached, tell the user instead of trying.
 5. `get_website` for the target: note `document_root` (e.g.
    `/var/www/noclient/<user>/private/public`) and the domains. The home is the part before
-   `/private`. `path` in the deploy tools is relative to that home.
+   `/private`. `target` in the deploy tools is relative to that home.
 
 ## 2. Know what you deploy
 
-| Project | Build | Deploy | `path` | `mode` |
+| Project | Build | Deploy | `target` | `mode` |
 |---|---|---|---|---|
 | Plain HTML/CSS/JS | none | the project folder | default (document root) | `replace` |
 | Vite, React, Vue, Svelte, Astro (static) | `npm ci && npm run build` | `dist/` (Vite, Astro), `build/` (CRA), `out/` (Next.js `output: 'export'`) | default | `replace` |
@@ -77,9 +77,9 @@ local project tell the user to use Claude Code, or to push it to a public reposi
 ## 4a. A few files: `upload_files`
 
 `upload_files` with `hosting`, `website_id`, `files: [{path, content}]` (paths relative to
-`path`, which defaults to the document root; `encoding: "base64"` for binary files), and a short
-`message`. At most 20 files and 5 MB per call. It merges: other files stay. It is done when it
-returns and lists the URLs of the files.
+`target`, which defaults to the document root; `encoding: "base64"` for binary files), and a short
+`message`. At most 100 files and 5 MB per call. It merges by default: other files stay. It runs
+at once and returns the deployment with status `deployed` (or `failed` and the `error`).
 
 ## 4b. A project folder: pack and upload
 
@@ -98,22 +98,23 @@ returns and lists the URLs of the files.
    on the server with `keep: [".env"]`; if there is none yet, tell the user to create it over SFTP
    or the panel's file manager (`list_access_users` shows the connection data).
 4. `request_upload` with `hosting` and `website_id`. It returns `upload_url` (one use, valid
-   15 minutes), `upload_id` and `max_bytes` (100 MB). Upload:
+   30 minutes, a secret: never show it in public places), `upload_id` and `max_bytes` (100 MB).
+   Upload:
 
    ```bash
-   curl -sS --fail -X PUT --data-binary @/tmp/site.tar.gz -H "Content-Type: application/octet-stream" "<upload_url>"
+   curl -fsS -T /tmp/site.tar.gz "<upload_url>"
    ```
 
    `.zip` works too. Larger than `max_bytes`: leave out what the site does not need (source maps,
    raw images) or ask the user.
-5. `deploy_website` with `hosting`, `website_id`, `source: "upload"`, `upload_id`, `path` and
+5. `deploy_website` with `hosting`, `website_id`, `source: "upload"`, `upload_id`, `target` and
    `mode` from the table, `keep` if needed, and `message`: a short summary of what changed,
    written like a commit message (first line under 72 characters).
 
 ## 4c. A public GitHub repository
 
 `deploy_website` with `source: "github"`, `repository: "owner/name"`, `ref` (branch, tag or
-commit; default `main`), `subdir` if the site is a folder of the repository, plus `path`, `mode`,
+commit; default `main`), `subdir` if the site is a folder of the repository, plus `target`, `mode`,
 `keep` and `message` as above. The server downloads the repository as it is: it does **not**
 build. For a project that needs a build, the build output must be committed (e.g. a `docs/` or
 `dist/` folder on a branch), or build locally and use 4b. A private repository fails: use 4b.
@@ -124,9 +125,11 @@ build. For a project that needs a build, the build output must be committed (e.g
    `get_deployment` with `hosting` and `deployment_id` every 5–10 s until `deployed` or `failed`.
    Do not report success before `deployed`.
 2. `failed`: read `error`. Typical: the archive is not a tar.gz/zip, the upload expired (request a
-   new one), the target is a WordPress site in `replace` mode, the hosting's disk quota is full.
+   new one), the target is a WordPress site in `replace` mode, the hosting's disk quota is full,
+   another deployment of the website is still running, the hourly deployment limit is reached.
    Fix and deploy again; do not loop more than twice without telling the user.
-3. Check `skipped` in the result: symbolic links and special files are not deployed. Mention them.
+3. Check `result.skipped` and `result.warnings`: symbolic links, special files and `.git` are not
+   deployed. Mention them.
 4. Verify on the preview link or the live domain:
 
    ```bash
@@ -136,7 +139,7 @@ build. For a project that needs a build, the build output must be committed (e.g
 
    Expect `200` and the page you deployed. For an SPA also request a deep link. For a PHP app open
    a page that touches the database. A `404` on `/` usually means the files went into a subfolder:
-   compare `path` and `subdir` with the document root.
+   compare `target` and `subdir` with the document root.
 5. Broken after the deploy and not quickly fixable: tell the user and offer `rollback_deployment`
    with the deployment's id. It restores the content from before that deployment. Verify again.
 
@@ -145,7 +148,7 @@ build. For a project that needs a build, the build output must be committed (e.g
 Write `.saldia/site.json` in the project after the first successful deploy:
 
 ```json
-{ "hosting": "WH-450", "website_id": 12, "path": "private/public", "mode": "replace", "subdir": "dist", "preview_url": "https://shop.previewlink.ch" }
+{ "hosting": "WH-450", "website_id": 12, "target": "private/public", "mode": "replace", "subdir": "dist", "preview_url": "https://shop.previewlink.ch" }
 ```
 
 Ask whether it should be committed; usually add `.saldia/` to `.gitignore`. Next time reuse it
@@ -160,8 +163,9 @@ the customer's own domain, continue with the `connect-domain` skill.
 ## Other tools around a deploy
 
 - `create_backup` before a risky `replace` on a site with content that is not in the archive.
-- `list_deployments` shows earlier deployments of a website; `rollback_deployment` works on any
-  of them as long as its snapshot still exists.
+- `list_deployments` shows earlier deployments of a website. `rollback_deployment` undoes the
+  newest one; to go back further, roll back one after the other (snapshots of the last 3
+  deployments per website are kept).
 - `enable_preview_link` adds a preview link to an existing website.
 - Not available through Claude yet: databases, environment variables, PHP version changes. Point
   the user to the panel at https://cp.saldia.ch for those.

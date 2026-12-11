@@ -62,10 +62,10 @@ matching skill.
 
 - Claude acts with your own account: it sees exactly the hostings and domains you see in the
   panel, nothing more.
-- Changes are only possible if you tick **may also change** when you connect. Claude asks before
+- Changes are only possible if you tick **May also make changes** (German: «Darf auch ändern») when you connect. Claude asks before
   every change.
 - Passwords and private keys are never returned.
-- Every call is logged in your account's activity log.
+- Every call is recorded, and every change also appears in the hosting's activity log in the panel.
 - Deployments keep the previous content, so a deployment can be rolled back.
 
 ## What is not available yet
@@ -77,7 +77,7 @@ in preparation; static exports work on webhosting today.
 
 ## Support
 
-support@saldia.ch · [www.saldia.ch/mcp](https://www.saldia.ch/mcp/)
+support@saldia.ch · [www.saldia.ch/mcp](https://www.saldia.ch/mcp/) · [Privacy policy](https://www.saldia.ch/rechtliches/datenschutz/)
 
 ## License
 
