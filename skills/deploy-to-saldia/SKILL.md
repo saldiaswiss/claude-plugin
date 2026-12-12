@@ -98,8 +98,9 @@ at once and returns the deployment with status `deployed` (or `failed` and the `
    on the server with `keep: [".env"]`. If the app needs a database, `create_database` creates it
    and writes its credentials (`DB_*`) into the website's `.env` (default `private/.env`, where a
    Laravel app deployed with target `private` reads it); the password is never shown. Other keys
-   (`APP_KEY`, mail settings) the user adds over SFTP or the panel's file manager
-   (`list_access_users` shows the connection data).
+   (`APP_KEY`, mail settings) go in with `set_env_vars` — check `list_env_keys` first; a key that
+   already has a value is only replaced with `replace_existing: true` and the user's yes. Values
+   you generate (e.g. a new `APP_KEY`) are not shown back; tell the user they are in the file.
 4. `request_upload` with `hosting` and `website_id`. It returns `upload_url` (one use, valid
    30 minutes, a secret: never show it in public places), `upload_id` and `max_bytes` (100 MB).
    Upload:
@@ -176,5 +177,5 @@ the customer's own domain, continue with the `connect-domain` skill.
 - `set_php_version` when the app needs another PHP version than the website has (`get_website`
   shows it). It applies at once: verify the site afterwards; it returns the previous version for
   switching back.
-- Not available through Claude yet: other environment variables. Point the user to the panel at
-  https://cp.saldia.ch for those.
+- `set_env_vars` for production settings; `set_force_https` if the site must answer on http too
+  (rare); `set_backup_schedule` so a new site gets automatic backups.

@@ -72,8 +72,14 @@ Only with the user's yes, one change at a time, verify after each:
 - `set_php_version` when the error points to the PHP version (e.g. a syntax error from newer
   code, or a version the app does not support); switch back if the site is not better.
 - A DNS record in a zone hosted at saldia: `update_dns_record` (see `connect-domain`).
-- HTTPS redirect, backups restore, service restarts: in the panel (https://cp.saldia.ch) — not
-  available through Claude yet.
+- `set_force_https` when http and https behave differently (redirect loops: check the app's own
+  redirect first).
+- `update_wordpress` (mode `security` or one `item`) when a plugin or core bug is the cause; it
+  rolls back by itself if the site breaks — follow it with `list_wordpress_updates`.
+- `restart_service` on an unmanaged Cloud Server or Dedicated hosting (e.g. `php-fpm` after a
+  hung worker); on managed hostings saldia support restarts services.
+- `list_env_keys` / `set_env_vars` when the error names a missing setting.
+- Restoring a backup: in the panel (https://cp.saldia.ch) — not available through Claude.
 
 ## 6. Report
 

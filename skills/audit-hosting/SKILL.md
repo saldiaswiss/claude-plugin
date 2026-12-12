@@ -65,9 +65,10 @@ highest priority first:
     without a recent backup, `assign_domain` for a domain that is not on its website,
     `rollback_deployment` after a broken deploy, `set_php_version` for a PHP version at its end
     of life (after a backup, then verify the site), DNS records of zones hosted at saldia with
-    `create_dns_record` / `update_dns_record`;
-  - **in the panel** (https://cp.saldia.ch): backup schedules, HTTPS redirect, replacing FTP
-    accounts with SFTP;
+    `create_dns_record` / `update_dns_record`, `set_backup_schedule` for a site without automatic
+    backups, `set_force_https` for a site that still serves plain http, `update_wordpress` with mode
+    `security` for WordPress sites with security updates (`list_wordpress_updates`);
+  - **in the panel** (https://cp.saldia.ch): replacing FTP accounts with SFTP;
   - **at the DNS provider**: records that do not point to `cdn.saldia.ch` (see `connect-domain`).
 
 End with what was not checked (unreachable servers, domains with DNS elsewhere that could not be

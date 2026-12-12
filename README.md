@@ -70,10 +70,10 @@ matching skill.
 
 ## What is not available yet
 
-Environment variables (other than the database credentials `create_database` writes) and
-WordPress updates through Claude are in preparation; use the panel at
-[cp.saldia.ch](https://cp.saldia.ch) for now. Creating a database and writing its credentials into
-the `.env` file needs the newest server software, which is rolled out server by server.
+Restoring backups, WordPress staging copies, server reboots and service restarts on managed
+hostings stay in the panel at [cp.saldia.ch](https://cp.saldia.ch) (or with saldia support).
+Listing the keys of a `.env` file (`list_env_keys`) needs the newest server software, which is
+rolled out server by server.
 Long-running Node.js servers (Next.js with server rendering, Express) need the app hosting that is
 in preparation; static exports work on webhosting today.
 
