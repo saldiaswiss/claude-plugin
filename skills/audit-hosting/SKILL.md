@@ -25,7 +25,8 @@ Batch the calls; they only read.
 | `list_backups` | backups (status, date, website) and schedules |
 | `list_access_users` | SSH, SFTP and FTP accounts |
 | `list_activity` | recent changes, as context |
-| Cloud Server / Dedicated only: `get_server_status`, `list_cronjobs` | services, load, memory, disk; cron jobs |
+| `list_cronjobs` | cron jobs |
+| Cloud Server / Dedicated only: `get_server_status` | services, load, memory, disk |
 
 A tool that fails for one hosting (server not reachable): note it as a finding and continue.
 
@@ -68,7 +69,8 @@ highest priority first:
     `create_dns_record` / `update_dns_record`, `set_backup_schedule` for a site without automatic
     backups, `set_force_https` for a site that still serves plain http, `update_wordpress` with mode
     `security` for WordPress sites with security updates (`list_wordpress_updates`);
-  - **in the panel** (https://cp.saldia.ch): replacing FTP accounts with SFTP;
+  - **via Claude, then the panel**: replacing an FTP account with SFTP — `create_sftp_user` with
+    the user's SSH public key, then removing the FTP account in the panel (https://cp.saldia.ch);
   - **at the DNS provider**: records that do not point to `cdn.saldia.ch` (see `connect-domain`).
 
 End with what was not checked (unreachable servers, domains with DNS elsewhere that could not be

@@ -179,3 +179,10 @@ the customer's own domain, continue with the `connect-domain` skill.
   switching back.
 - `set_env_vars` for production settings; `set_force_https` if the site must answer on http too
   (rare); `set_backup_schedule` so a new site gets automatic backups.
+- `create_cronjob` for an app's scheduler, e.g. Laravel: schedule `* * * * *`, command
+  `/usr/bin/php /var/www/noclient/<website>/private/artisan schedule:run` (the `document_root` from
+  `get_website` shows the folder). No shell syntax: no `cd …&&`, `>>` or `$`.
+- `set_redirect` to forward an old domain to the new site (`list_domains` afterwards).
+- `create_sftp_user` with the user's SSH public key when they want to upload by SFTP themselves
+  (never ask for a private key).
+- `restore_backup` if a database or files must go back to an earlier backup.

@@ -67,11 +67,13 @@ matching skill.
 - Passwords and private keys are never returned.
 - Every call is recorded, and every change also appears in the hosting's activity log in the panel.
 - Deployments keep the previous content, so a deployment can be rolled back.
+- Before Claude restores a backup, the current state is backed up first, so a restore can be undone.
 
 ## What is not available yet
 
-Restoring backups, WordPress staging copies, server reboots and service restarts on managed
-hostings stay in the panel at [cp.saldia.ch](https://cp.saldia.ch) (or with saldia support).
+WordPress staging copies, server reboots, service restarts on managed hostings, mailboxes, SFTP
+passwords and deleting cron jobs or accounts stay in the panel at [cp.saldia.ch](https://cp.saldia.ch)
+(or with saldia support).
 Listing the keys of a `.env` file (`list_env_keys`) needs the newest server software, which is
 rolled out server by server.
 Long-running Node.js servers (Next.js with server rendering, Express) need the app hosting that is
