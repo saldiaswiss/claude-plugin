@@ -78,6 +78,10 @@ Only with the user's yes, one change at a time, verify after each:
   redirect first).
 - `update_wordpress` (mode `security` or one `item`) when a plugin or core bug is the cause; it
   rolls back by itself if the site breaks — follow it with `list_wordpress_updates`.
+- `undo_wordpress_job` when a WordPress update, a push from the staging copy or a restore broke
+  something the automatic site check did not catch (`list_wordpress_updates` with `website_id`
+  shows the jobs and `can_undo`). Content changed since that job goes back too: say so first.
+- For a risky fix on WordPress, `create_wordpress_staging` makes a copy to try it on first.
 - `restart_service` on an unmanaged Cloud Server or Dedicated hosting (e.g. `php-fpm` after a
   hung worker); on managed hostings saldia support restarts services.
 - `list_env_keys` / `set_env_vars` when the error names a missing setting.

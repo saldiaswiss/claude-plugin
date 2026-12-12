@@ -68,7 +68,9 @@ highest priority first:
     of life (after a backup, then verify the site), DNS records of zones hosted at saldia with
     `create_dns_record` / `update_dns_record`, `set_backup_schedule` for a site without automatic
     backups, `set_force_https` for a site that still serves plain http, `update_wordpress` with mode
-    `security` for WordPress sites with security updates (`list_wordpress_updates`);
+    `security` for WordPress sites with security updates (`list_wordpress_updates`) — for many
+    or major updates suggest `create_wordpress_staging` with `test_updates`, then
+    `apply_wordpress_staging` once the copy looks right;
   - **via Claude, then the panel**: replacing an FTP account with SFTP — `create_sftp_user` with
     the user's SSH public key, then removing the FTP account in the panel (https://cp.saldia.ch);
   - **at the DNS provider**: records that do not point to `cdn.saldia.ch` (see `connect-domain`).

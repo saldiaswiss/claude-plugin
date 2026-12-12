@@ -45,6 +45,8 @@ claude mcp add --transport http saldia https://cp.saldia.ch/mcp --header "Author
 - "Check my hosting: SSL, backups, PHP versions."
 - "My site shows an error since this morning, what is wrong?"
 - "Roll back the last deployment."
+- "Make a staging copy of my WordPress site and test the updates there first."
+- "Create the mailbox info@example.ch and forward sales@example.ch to my Gmail."
 
 You do not need to know tool names: describe what you want and Claude picks the tools and the
 matching skill.
@@ -64,16 +66,19 @@ matching skill.
   panel, nothing more.
 - Changes are only possible if you tick **May also make changes** (German: «Darf auch ändern») when you connect. Claude asks before
   every change.
-- Passwords and private keys are never returned.
+- You can limit a connection or an API token to chosen hostings (**Nur ausgewählte Hostings**):
+  Claude then sees and changes only those.
+- Passwords and private keys are never returned. A mailbox Claude creates gets a password nobody
+  knows; you set it in the panel before you sign in.
 - Every call is recorded, and every change also appears in the hosting's activity log in the panel.
 - Deployments keep the previous content, so a deployment can be rolled back.
 - Before Claude restores a backup, the current state is backed up first, so a restore can be undone.
 
 ## What is not available yet
 
-WordPress staging copies, server reboots, service restarts on managed hostings, mailboxes, SFTP
-passwords and deleting cron jobs or accounts stay in the panel at [cp.saldia.ch](https://cp.saldia.ch)
-(or with saldia support).
+Switching e-mail on for a domain, mailbox and SFTP passwords, server reboots, service restarts on
+managed hostings and deleting anything (cron jobs, accounts, mailboxes, forwards, staging copies)
+stay in the panel at [cp.saldia.ch](https://cp.saldia.ch) (or with saldia support).
 Listing the keys of a `.env` file (`list_env_keys`) needs the newest server software, which is
 rolled out server by server.
 Long-running Node.js servers (Next.js with server rendering, Express) need the app hosting that is

@@ -186,3 +186,7 @@ the customer's own domain, continue with the `connect-domain` skill.
 - `create_sftp_user` with the user's SSH public key when they want to upload by SFTP themselves
   (never ask for a private key).
 - `restore_backup` if a database or files must go back to an earlier backup.
+- `create_mailbox` / `create_mail_forward` for addresses on a domain with e-mail switched on
+  (`list_mail_domains`). A new mailbox has no known password: tell the user to set it in the
+  panel. Before forwarding an address that is a mailbox, ask whether the mailbox keeps a copy
+  (`keep_copy`).
