@@ -40,6 +40,7 @@ domain assignment, not the site.
 | `404` on deep links of an SPA | the site's routing | The SPA needs a fallback to `index.html`; use hash routing or prerendered pages, or ask support for a rewrite |
 | `403` | document root content | No `index.html`/`index.php` in the document root (e.g. empty after a wrong deploy) |
 | `500` / blank page on PHP | logs | PHP error: missing `.env`, wrong PHP version, missing `vendor/`, file permissions |
+| WordPress white screen or "critical error", often right after an update | `list_wordpress_plugins` | A plugin with a fatal error. If WordPress does not load, the tool returns the plugin folders (`wordpress_loads: false`): the most recently updated plugin is the first suspect |
 | `502` / `504` | server state | PHP-FPM not answering or too slow; on Cloud Servers check services and load |
 | Slow | server state, page weight | Cloud Server: load, memory; any hosting: huge images, no caching |
 
@@ -76,12 +77,18 @@ Only with the user's yes, one change at a time, verify after each:
 - A DNS record in a zone hosted at saldia: `update_dns_record` (see `connect-domain`).
 - `set_force_https` when http and https behave differently (redirect loops: check the app's own
   redirect first).
+- `set_wordpress_plugin` with `active: false` for the plugin that takes WordPress down — it works
+  even when WordPress itself does not load. Check the site after each plugin; switch one back on
+  with `active: true`. Deactivating keeps the plugin and its settings.
 - `update_wordpress` (mode `security` or one `item`) when a plugin or core bug is the cause; it
   rolls back by itself if the site breaks — follow it with `list_wordpress_updates`.
 - `undo_wordpress_job` when a WordPress update, a push from the staging copy or a restore broke
   something the automatic site check did not catch (`list_wordpress_updates` with `website_id`
   shows the jobs and `can_undo`). Content changed since that job goes back too: say so first.
-- For a risky fix on WordPress, `create_wordpress_staging` makes a copy to try it on first.
+- For a risky fix on WordPress, `create_wordpress_staging` makes a copy to try it on first; for
+  any other site `clone_website` copies it, with its own database, to a preview address.
+- A hacked or suspicious site: `start_security_scan`, then after a few minutes
+  `list_security_findings` (suspicious files, new administrators, modified core files, cron jobs).
 - `restart_service` on an unmanaged Cloud Server or Dedicated hosting (e.g. `php-fpm` after a
   hung worker); on managed hostings saldia support restarts services.
 - `list_env_keys` / `set_env_vars` when the error names a missing setting.

@@ -47,6 +47,9 @@ claude mcp add --transport http saldia https://cp.saldia.ch/mcp --header "Author
 - "Roll back the last deployment."
 - "Make a staging copy of my WordPress site and test the updates there first."
 - "Create the mailbox info@example.ch and forward sales@example.ch to my Gmail."
+- "My WordPress site shows a critical error since the last update. Switch off the plugin that causes it."
+- "Copy my shop to a test website so I can try the new version there."
+- "Run a security scan of my site and tell me what it finds."
 
 You do not need to know tool names: describe what you want and Claude picks the tools and the
 matching skill.
@@ -73,6 +76,8 @@ matching skill.
 - Every call is recorded, and every change also appears in the hosting's activity log in the panel.
 - Deployments keep the previous content, so a deployment can be rolled back.
 - Before Claude restores a backup, the current state is backed up first, so a restore can be undone.
+- A copy made with `clone_website` gets its own database: Claude never makes a copy that would
+  keep writing into the live site's database.
 
 ## What is not available yet
 

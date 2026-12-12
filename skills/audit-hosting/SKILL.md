@@ -26,6 +26,7 @@ Batch the calls; they only read.
 | `list_access_users` | SSH, SFTP and FTP accounts |
 | `list_activity` | recent changes, as context |
 | `list_cronjobs` | cron jobs |
+| `list_security_findings` | open findings of the nightly website security scan, with the time of the last scan |
 | Cloud Server / Dedicated only: `get_server_status` | services, load, memory, disk |
 
 A tool that fails for one hosting (server not reachable): note it as a finding and continue.
@@ -46,6 +47,9 @@ A tool that fails for one hosting (server not reachable): note it as a finding a
 | Access | SSH/SFTP accounts nobody recognises | medium: ask the user to review |
 | Server | a service not running, load or memory constantly high, disk above 90 % | high |
 | Cron | jobs that run very often (every minute) or reference missing paths | low |
+| Security | `critical` findings (known vulnerabilities, suspicious files, new administrators) | high |
+| Security | `warning` findings (outdated WordPress or plugins, modified core files) | medium |
+| Security | a website whose last scan is older than two days | low: the scan may be failing |
 | Limits | websites, databases or mail domains at the limit | low (informational) |
 
 Check live where it is cheap and helps: `curl -sSI https://<domain>/ | head -3` for the main
@@ -70,7 +74,8 @@ highest priority first:
     backups, `set_force_https` for a site that still serves plain http, `update_wordpress` with mode
     `security` for WordPress sites with security updates (`list_wordpress_updates`) — for many
     or major updates suggest `create_wordpress_staging` with `test_updates`, then
-    `apply_wordpress_staging` once the copy looks right;
+    `apply_wordpress_staging` once the copy looks right; `start_security_scan` to re-check a site
+    after a fix (the finding disappears with the next scan);
   - **via Claude, then the panel**: replacing an FTP account with SFTP — `create_sftp_user` with
     the user's SSH public key, then removing the FTP account in the panel (https://cp.saldia.ch);
   - **at the DNS provider**: records that do not point to `cdn.saldia.ch` (see `connect-domain`).

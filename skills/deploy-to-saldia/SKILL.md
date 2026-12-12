@@ -171,6 +171,11 @@ the customer's own domain, continue with the `connect-domain` skill.
   newest one; to go back further, roll back one after the other (snapshots of the last 3
   deployments per website are kept).
 - `enable_preview_link` adds a preview link to an existing website.
+- `clone_website` copies an existing site (code, `.env` and its database) to a new website with a
+  preview link, e.g. to try a deploy on a copy first. The copy's `.env` is pointed at the copied
+  database; a site whose database saldiaCP cannot repoint is refused, and WordPress goes through
+  `create_wordpress_staging`. It runs in the background: `list_websites` shows the copy,
+  `list_activity` the result.
 - `create_database` before the first deploy of an app that needs one (see step 3). If the
   `.env` already names a database it stops; `replace_existing: true` points the site at the new,
   empty database, so only with the user's yes.
